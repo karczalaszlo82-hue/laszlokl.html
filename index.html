@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Kommunikatív Weboldal</title>
+    
+    <style>
+        body {
+            background: rgb(192, 255, 200);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: rgb(255, 196, 0);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #004c99;
+        }
+
+        #valasz {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #006600;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Kommunikatív Weboldal Laci módra</h2>
+        <p>Írj be valamit, és a weboldal válaszol!</p>
+        szia :hogy vagy :név
+        <input type="text" id="bemenet" placeholder="Írj ide valamit...">
+
+        <button onclick="valaszGeneral()">Küldés</button>
+
+        <div id="valasz"></div>
+    </div>
+
+    <script>
+        function valaszGeneral() {
+            const szoveg = document.getElementById("bemenet").value;
+            const valaszDoboz = document.getElementById("valasz");
+
+            if (szoveg.trim() === "") {
+                valaszDoboz.textContent = "Kérlek írj be valamit!";
+                return;
+            }
+
+            // Egyszerű algoritmus: reagál a beírt szövegre
+            if (szoveg.toLowerCase().includes("szia")) {
+                valaszDoboz.textContent = "Szia! Örülök, hogy itt vagy! 🙂";
+            } 
+            else if (szoveg.toLowerCase().includes("hogy vagy")) {
+                valaszDoboz.textContent = "Köszönöm, jól! És te? 😊";
+            }
+            else if (szoveg.toLowerCase().includes("név")) {
+                valaszDoboz.textContent = "Én egy mini webes asszisztens vagyok!";
+            }
+            else {
+                valaszDoboz.textContent = "Érdekes! Mesélj még erről!";
+            }
+        }
+    </script>
+
+</body>
+</html>
